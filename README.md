@@ -11,10 +11,11 @@ Current Code uploaded just sends all information to a webpage so i can view on l
 
 
 Parts used - 
-x1 Waveshare esp32-c6-devboard https://aliexpress.ru/item/1005011993360559.html
-x1 Lm2596 dc-dc step down https://aliexpress.ru/item/1005009744058723.html
-x2 SN65HVD230 CanBus Board https://aliexpress.ru/item/1005012395061904.html
-x1 OBD2 Breakout Cable 16p https://aliexpress.ru/item/1005004199961075.html
+x1 Waveshare esp32-c6-devboard [https://aliexpress.ru/item/1005011993360559.html](https://a.co/d/04GHyPyL)
+x1 Lm2596 dc-dc step down [https://aliexpress.ru/item/1005009744058723.html](https://a.co/d/0aVbxE5N)
+x2 SN65HVD230 CanBus Board [https://aliexpress.ru/item/1005012395061904.html](https://a.co/d/07S3TFxK)
+x1 OBD2 Breakout Cable 16p[ https://aliexpress.ru/item/1005004199961075.html](https://www.amazon.com/dp/B07F16GPMB?ref_=cm_sw_r_cp_ud_dp_5C4DRQT4BQXKREHFA5VG)
+
 x1 PCB Perferated board 
 Then Solder iron , tin wire , flux , solid core cable etc for small parts xaxa 
 
