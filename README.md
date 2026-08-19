@@ -42,6 +42,10 @@ Installed wires 5v VOut and VoutGND from lm2596
 Connect the obd2 Pins to the two can bus lines , #6 For Highspeed High # 14 Highspeed Low / And #3 For Lowspeed High and #11 For Lowspeed Low
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/095b9ac0-42d9-4491-a0c8-f95ce007746d" />
 
+RPM Rx Display / Website design 
+<img width="2880" height="2160" alt="image" src="https://github.com/user-attachments/assets/5b7002ab-e66a-42b5-8625-376ee084812f" />
+
+
 Schematic Drawing just for verification 
 <img width="1568" height="667" alt="image" src="https://github.com/user-attachments/assets/971f2314-87b0-4ec7-84ff-66ae3a48e7a1" />
 
