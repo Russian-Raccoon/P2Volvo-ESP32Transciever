@@ -42,8 +42,9 @@ Installed wires 5v VOut and VoutGND from lm2596
 Connect the obd2 Pins to the two can bus lines , #6 For Highspeed High # 14 Highspeed Low / And #3 For Lowspeed High and #11 For Lowspeed Low
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/095b9ac0-42d9-4491-a0c8-f95ce007746d" />
 
-RPM Rx Display / Website design 
-<img width="2880" height="2160" alt="image" src="https://github.com/user-attachments/assets/5b7002ab-e66a-42b5-8625-376ee084812f" />
+Full default display with working params. Now fixed (note the Oil Temp is the Haladex oil temp and my DEM is broken) 
+<img width="1920" height="1080" alt="Screenshot_20260822_095238" src="https://github.com/user-attachments/assets/9e6c4342-fb3c-4833-b173-8b016e299723" />
+
 
 
 Schematic Drawing just for verification 
