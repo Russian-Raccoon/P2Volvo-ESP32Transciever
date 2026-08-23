@@ -536,181 +536,979 @@ const char HTML[] PROGMEM = R"=====(
 <meta name='viewport' content='width=device-width, initial-scale=1'>
 <title>Paradox | P2 Informer</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#0a0a14;color:#eee;min-height:100vh}
-.header{background:linear-gradient(135deg,#1a1a2e 0%,#0a0a14 100%);padding:20px 30px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(109,74,255,0.2)}
-.logo{color:#fff;font-size:1.5em;font-weight:700;letter-spacing:-1px}
-.logo span{color:#6d4aff}
-.nav-tabs{display:flex;gap:5px;flex-wrap:wrap}
-.tab-btn{background:transparent;color:#aaa;padding:12px 24px;border:none;cursor:pointer;font-size:0.9em;border-radius:8px 8px 0 0;transition:all 0.3s;font-family:inherit}
-.tab-btn:hover{background:#1a1a2e;color:#fff}
-.tab-btn.active{background:#6d4aff;color:#fff;font-weight:500}
-.container{max-width:1400px;margin:0 auto;padding:30px}
-.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:25px}
-.stat-card{background:linear-gradient(135deg,#111122 0%,#0d0d1a 100%);border:1px solid rgba(109,74,255,0.2);border-radius:12px;padding:20px;text-align:center}
-.stat-value{font-size:2.2em;font-weight:700;color:#6d4aff;margin-bottom:5px}
-.stat-label{color:#888;font-size:0.8em;text-transform:uppercase;letter-spacing:1px}
-.gauge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.gauge-card{background:linear-gradient(135deg,#111122 0%,#0d0d1a 100%);border:1px solid rgba(109,74,255,0.2);border-radius:16px;padding:25px;position:relative;overflow:hidden;transition:all 0.3s}
-.gauge-card:hover{transform:translateY(-4px);border-color:rgba(109,74,255,0.5)}
-.gauge-card.hidden-gauge{display:none}
-.gauge-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.gauge-name{color:#ccc;font-size:0.85em;text-transform:uppercase;letter-spacing:1px;font-weight:500}
-.gauge-status{font-size:0.8em}
-.gauge-status.ok{color:#4ade80}
-.gauge-status.err{color:#ef4444}
-.gauge-value{font-size:2.6em;font-weight:700;color:#fff;margin:10px 0;line-height:1}
-.gauge-unit{font-size:0.85em;color:#666;margin-left:4px;font-weight:400}
-.gauge-bar{height:4px;background:#1a1a2e;border-radius:2px;overflow:hidden;margin-top:12px}
-.gauge-fill{height:100%;background:linear-gradient(90deg,#6d4aff,#a855f7);border-radius:2px;transition:width 0.3s;width:0%}
-.debug-container{background:linear-gradient(135deg,#111122 0%,#0d0d1a 100%);border:1px solid rgba(109,74,255,0.2);border-radius:16px;padding:25px}
-.debug-section{margin-bottom:20px}
-.debug-section h3{color:#6d4aff;font-size:1em;margin-bottom:10px;border-bottom:1px solid rgba(109,74,255,0.15);padding-bottom:8px}
-.can-log{background:#0a0a14;border-radius:8px;padding:15px;font-family:'Courier New',monospace;font-size:0.78em;max-height:300px;overflow-y:auto;color:#aaa;line-height:1.6}
-.can-log::-webkit-scrollbar{width:6px}
-.can-log::-webkit-scrollbar-thumb{background:rgba(109,74,255,0.27);border-radius:3px}
-.log-entry{padding:3px 0;border-bottom:1px solid #1a1a2e}
-.log-entry .id{color:#6d4aff;font-weight:600}
-.debug-text{background:#0a0a14;border-radius:8px;padding:15px;font-family:'Courier New',monospace;font-size:0.72em;max-height:400px;overflow-y:auto;color:#4ade80;white-space:pre-wrap;line-height:1.5}
-.debug-text::-webkit-scrollbar{width:6px}
-.debug-text::-webkit-scrollbar-thumb{background:rgba(109,74,255,0.27);border-radius:3px}
-.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
-.setting-card{background:linear-gradient(135deg,#111122 0%,#0d0d1a 100%);border:1px solid rgba(109,74,255,0.2);border-radius:16px;padding:25px}
-.setting-card h3{color:#6d4aff;margin-bottom:15px;font-size:1.05em}
-.toggle-item{display:flex;align-items:center;margin:10px 0;padding:12px 15px;background:#0a0a14;border-radius:10px;transition:all 0.2s}
-.toggle-item:hover{background:#1a1a2e}
-.toggle-item input{margin-right:14px;width:20px;height:20px;accent-color:#6d4aff;cursor:pointer}
-.toggle-item label{flex:1;cursor:pointer;color:#ccc;font-size:0.92em}
-.btn{background:#6d4aff;color:#fff;border:none;padding:12px 24px;border-radius:8px;font-size:0.95em;cursor:pointer;margin-top:15px;transition:all 0.2s;font-family:inherit}
-.btn:hover{background:#5a3ae0}
-.btn:active{transform:scale(0.98)}
-.btn-danger{background:#dc2626}
-.btn-danger:hover{background:#b91c1c}
-.btn-secondary{background:#374151}
-.btn-secondary:hover{background:#4b5563}
-.dtc-table{width:100%;border-collapse:collapse;margin-top:15px}
-.dtc-table th,.dtc-table td{padding:12px;border:1px solid rgba(109,74,255,0.2);text-align:left}
-.dtc-table th{background:#111122;color:#6d4aff}
-.dtc-table tr:nth-child(even){background:#0d0d1a}
-.save-controls{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}
-@media(max-width:768px){.gauge-grid{grid-template-columns:1fr}.stats-row{grid-template-columns:1fr}.header{flex-direction:column;gap:15px}}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: #0a0a14;
+    color: #eee;
+    min-height: 100vh;
+}
+
+.header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0a0a14 100%);
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(109, 74, 255, 0.2);
+}
+
+.logo {
+    color: #fff;
+    font-size: 1.5em;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #6d4aff;
+}
+
+.nav-tabs {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: transparent;
+    color: #aaa;
+    padding: 12px 24px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9em;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.tab-btn:hover {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+.tab-btn.active {
+    background: #6d4aff;
+    color: #fff;
+    font-weight: 500;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+/* ===== STATS ROW ===== */
+
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #111122 0%, #0d0d1a 100%);
+    border: 1px solid rgba(109, 74, 255, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 2.2em;
+    font-weight: 700;
+    color: #6d4aff;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    color: #888;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ===== GAUGES ===== */
+
+.gauge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.gauge-card {
+    background: linear-gradient(135deg, #111122 0%, #0d0d1a 100%);
+    border: 1px solid rgba(109, 74, 255, 0.2);
+    border-radius: 16px;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+.gauge-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(109, 74, 255, 0.5);
+}
+
+.gauge-card.hidden-gauge {
+    display: none;
+}
+
+.gauge-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.gauge-name {
+    color: #ccc;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+.gauge-status {
+    font-size: 0.8em;
+}
+
+.gauge-status.ok {
+    color: #4ade80;
+}
+
+.gauge-status.err {
+    color: #ef4444;
+}
+
+.gauge-value {
+    font-size: 2.6em;
+    font-weight: 700;
+    color: #fff;
+    margin: 10px 0;
+    line-height: 1;
+}
+
+.gauge-unit {
+    font-size: 0.85em;
+    color: #666;
+    margin-left: 4px;
+    font-weight: 400;
+}
+
+.gauge-bar {
+    height: 4px;
+    background: #1a1a2e;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.gauge-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6d4aff, #a855f7);
+    border-radius: 2px;
+    transition: width 0.3s;
+    width: 0%;
+}
+
+/* ===== DEBUG ===== */
+
+.debug-container {
+    background: linear-gradient(135deg, #111122 0%, #0d0d1a 100%);
+    border: 1px solid rgba(109, 74, 255, 0.2);
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.debug-section {
+    margin-bottom: 20px;
+}
+
+.debug-section h3 {
+    color: #6d4aff;
+    font-size: 1em;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(109, 74, 255, 0.15);
+    padding-bottom: 8px;
+}
+
+.can-log {
+    background: #0a0a14;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.78em;
+    max-height: 300px;
+    overflow-y: auto;
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.can-log::-webkit-scrollbar {
+    width: 6px;
+}
+
+.can-log::-webkit-scrollbar-thumb {
+    background: rgba(109, 74, 255, 0.27);
+    border-radius: 3px;
+}
+
+.log-entry {
+    padding: 3px 0;
+    border-bottom: 1px solid #1a1a2e;
+}
+
+.log-entry .id {
+    color: #6d4aff;
+    font-weight: 600;
+}
+
+.debug-text {
+    background: #0a0a14;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.72em;
+    max-height: 400px;
+    overflow-y: auto;
+    color: #4ade80;
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+.debug-text::-webkit-scrollbar {
+    width: 6px;
+}
+
+.debug-text::-webkit-scrollbar-thumb {
+    background: rgba(109, 74, 255, 0.27);
+    border-radius: 3px;
+}
+
+/* ===== SETTINGS ===== */
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.setting-card {
+    background: linear-gradient(135deg, #111122 0%, #0d0d1a 100%);
+    border: 1px solid rgba(109, 74, 255, 0.2);
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.setting-card h3 {
+    color: #6d4aff;
+    margin-bottom: 15px;
+    font-size: 1.05em;
+}
+
+.toggle-item {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    padding: 12px 15px;
+    background: #0a0a14;
+    border-radius: 10px;
+    transition: all 0.2s;
+}
+
+.toggle-item:hover {
+    background: #1a1a2e;
+}
+
+.toggle-item input {
+    margin-right: 14px;
+    width: 20px;
+    height: 20px;
+    accent-color: #6d4aff;
+    cursor: pointer;
+}
+
+.toggle-item label {
+    flex: 1;
+    cursor: pointer;
+    color: #ccc;
+    font-size: 0.92em;
+}
+
+/* ===== BUTTONS ===== */
+
+.btn {
+    background: #6d4aff;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 0.95em;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.btn:hover {
+    background: #5a3ae0;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-danger {
+    background: #dc2626;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+.btn-secondary {
+    background: #374151;
+}
+
+.btn-secondary:hover {
+    background: #4b5563;
+}
+
+/* ===== DTC TABLE ===== */
+
+.dtc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.dtc-table th,
+.dtc-table td {
+    padding: 12px;
+    border: 1px solid rgba(109, 74, 255, 0.2);
+    text-align: left;
+}
+
+.dtc-table th {
+    background: #111122;
+    color: #6d4aff;
+}
+
+.dtc-table tr:nth-child(even) {
+    background: #0d0d1a;
+}
+
+/* ===== SAVE CONTROLS ===== */
+
+.save-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+    .gauge-grid {
+        grid-template-columns: 1fr;
+    }
+    .stats-row {
+        grid-template-columns: 1fr;
+    }
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
 </style>
 </head>
 <body>
+
+<!-- ========== HEADER ========== -->
 <header class="header">
-<div class="logo">Paradox<span>Sec</span></div>
-<nav class="nav-tabs">
-<button class="tab-btn active" onclick="showTab('gauges',this)">Gauges</button>
-<button class="tab-btn" onclick="showTab('dtc',this)">DTC</button>
-<button class="tab-btn" onclick="showTab('debug',this)">Debug</button>
-<button class="tab-btn" onclick="showTab('settings',this)">Settings</button>
-</nav>
+    <div class="logo">Paradox<span>Sec</span></div>
+    <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="showTab('gauges', this)">Gauges</button>
+        <button class="tab-btn" onclick="showTab('dyno', this)">Dyno</button>
+        <button class="tab-btn" onclick="showTab('dtc', this)">DTC</button>
+        <button class="tab-btn" onclick="showTab('debug', this)">Debug</button>
+        <button class="tab-btn" onclick="showTab('settings', this)">Settings</button>
+    </nav>
 </header>
+
+<!-- ========== GAUGES TAB ========== -->
 <div class="container" id="gauges-tab">
-<div class="stats-row">
-<div class="stat-card"><div class="stat-value" id="msg-count">0</div><div class="stat-label">CAN Messages</div></div>
-<div class="stat-card"><div class="stat-value" id="active-count">0</div><div class="stat-label">Active Sensors</div></div>
-<div class="stat-card"><div class="stat-value" id="hp-calc">0</div><div class="stat-label">Horsepower</div></div>
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-value" id="msg-count">0</div>
+            <div class="stat-label">CAN Messages</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="active-count">0</div>
+            <div class="stat-label">Active Sensors</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="hp-calc">0</div>
+            <div class="stat-label">Horsepower</div>
+        </div>
+    </div>
+    <div class="gauge-grid" id="gauges"></div>
 </div>
-<div class="gauge-grid" id="gauges"></div>
+
+<!-- ========== DYNOS TAB ========== -->
+<div class="container" id="dyno-tab" style="display:none">
+    <div class="debug-container">
+        <div class="debug-section" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+            <h3 style="border:none;padding:0;margin:0">Performance Graph (Last 60 Seconds)</h3>
+            <button class="btn" id="unit-toggle" onclick="toggleUnits()" style="margin:0">Switch to Metric</button>
+        </div>
+        <canvas id="dynoCanvas" width="800" height="400"
+            style="width:100%;max-width:800px;background:#0a0a14;border-radius:8px;border:1px solid rgba(109,74,255,0.2);margin-top:10px">
+        </canvas>
+        <div style="display:flex;gap:20px;margin-top:15px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:8px">
+                <div style="width:12px;height:3px;background:#6d4aff;border-radius:2px"></div>
+                <span style="color:#aaa;font-size:0.85em" id="legend-boost">Boost (PSI)</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+                <div style="width:12px;height:3px;background:#4ade80;border-radius:2px"></div>
+                <span style="color:#aaa;font-size:0.85em">Torque (Nm)</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+                <div style="width:12px;height:3px;background:#f59e0b;border-radius:2px"></div>
+                <span style="color:#aaa;font-size:0.85em">Horsepower</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+                <div style="width:12px;height:3px;background:#3b82f6;border-radius:2px"></div>
+                <span style="color:#aaa;font-size:0.85em" id="legend-speed">Speed (MPH)</span>
+            </div>
+        </div>
+    </div>
+    <div class="stats-row" style="margin-top:20px">
+        <div class="stat-card">
+            <div class="stat-value" id="peak-boost" style="font-size:1.8em;color:#6d4aff">0</div>
+            <div class="stat-label" id="peak-boost-label">Peak Boost (PSI)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="peak-torque" style="font-size:1.8em;color:#4ade80">0</div>
+            <div class="stat-label">Peak Torque (Nm)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="peak-hp" style="font-size:1.8em;color:#f59e0b">0</div>
+            <div class="stat-label">Peak HP</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="peak-speed" style="font-size:1.8em;color:#3b82f6">0</div>
+            <div class="stat-label" id="peak-speed-label">Peak Speed (MPH)</div>
+        </div>
+    </div>
 </div>
+
+<!-- ========== DTC TAB ========== -->
 <div class="container" id="dtc-tab" style="display:none">
-<div class="debug-container">
-<div class="debug-section">
-<h3>Diagnostic Trouble Codes</h3>
-<table class="dtc-table">
-<tr><th>Module</th><th>DTC Count</th><th>Status</th><th>Action</th></tr>
-<tr><td>ECM</td><td id="ecm-dtc-count">--</td><td id="ecm-dtc-status">Not Scanned</td><td><button class="btn btn-danger" onclick="clearDTC('ecm')">Clear ECM</button></td></tr>
-<tr><td>TCM</td><td id="tcm-dtc-count">--</td><td id="tcm-dtc-status">Not Scanned</td><td><button class="btn btn-danger" onclick="clearDTC('tcm')">Clear TCM</button></td></tr>
-</table>
+    <div class="debug-container">
+        <div class="debug-section">
+            <h3>Diagnostic Trouble Codes</h3>
+            <table class="dtc-table">
+                <tr>
+                    <th>Module</th>
+                    <th>DTC Count</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td>ECM</td>
+                    <td id="ecm-dtc-count">--</td>
+                    <td id="ecm-dtc-status">Not Scanned</td>
+                    <td><button class="btn btn-danger" onclick="clearDTC('ecm')">Clear ECM</button></td>
+                </tr>
+                <tr>
+                    <td>TCM</td>
+                    <td id="tcm-dtc-count">--</td>
+                    <td id="tcm-dtc-status">Not Scanned</td>
+                    <td><button class="btn btn-danger" onclick="clearDTC('tcm')">Clear TCM</button></td>
+                </tr>
+            </table>
+        </div>
+        <div class="debug-section">
+            <button class="btn" onclick="scanDTC()">Scan All Modules</button>
+        </div>
+    </div>
 </div>
-<div class="debug-section">
-<button class="btn" onclick="scanDTC()">Scan All Modules</button>
-</div>
-</div>
-</div>
+
+<!-- ========== DEBUG TAB ========== -->
 <div class="container" id="debug-tab" style="display:none">
-<div class="debug-container">
-<div class="debug-section">
-<h3>Raw CAN Bus Data</h3>
-<div class="can-log" id="can-log"></div>
+    <div class="debug-container">
+        <div class="debug-section">
+            <h3>Raw CAN Bus Data</h3>
+            <div class="can-log" id="can-log"></div>
+        </div>
+        <div class="debug-section">
+            <h3>Debug &amp; Error Log</h3>
+            <div class="debug-text" id="debug-text"></div>
+            <div class="save-controls">
+                <button class="btn btn-secondary" onclick="saveDebugLog()">Save Debug Log (.txt)</button>
+                <button class="btn btn-secondary" onclick="saveCanLog()">Save CAN Log (.txt)</button>
+            </div>
+        </div>
+    </div>
 </div>
-<div class="debug-section">
-<h3>Debug &amp; Error Log</h3>
-<div class="debug-text" id="debug-text"></div>
-<div class="save-controls">
-<button class="btn btn-secondary" onclick="saveDebugLog()">Save Debug Log (.txt)</button>
-<button class="btn btn-secondary" onclick="saveCanLog()">Save CAN Log (.txt)</button>
-</div>
-</div>
-</div>
-</div>
+
+<!-- ========== SETTINGS TAB ========== -->
 <div class="container" id="settings-tab" style="display:none">
-<div class="settings-grid">
-<div class="setting-card">
-<h3>Gauge Visibility</h3>
-<div id="gauge-toggles"></div>
+    <div class="settings-grid">
+        <div class="setting-card">
+            <h3>Gauge Visibility</h3>
+            <div id="gauge-toggles"></div>
+        </div>
+        <div class="setting-card">
+            <h3>Logging Options</h3>
+            <div class="toggle-item">
+                <input type="checkbox" id="log-raw" checked>
+                <label for="log-raw">Log Raw CAN Frames</label>
+            </div>
+            <div class="toggle-item">
+                <input type="checkbox" id="log-resp" checked>
+                <label for="log-resp">Log Response Parsing</label>
+            </div>
+            <div class="toggle-item">
+                <input type="checkbox" id="log-err" checked>
+                <label for="log-err">Log Errors &amp; Requests</label>
+            </div>
+            <button class="btn" onclick="saveSettings()">Save Settings</button>
+        </div>
+    </div>
 </div>
-<div class="setting-card">
-<h3>Logging Options</h3>
-<div class="toggle-item"><input type="checkbox" id="log-raw" checked><label for="log-raw">Log Raw CAN Frames</label></div>
-<div class="toggle-item"><input type="checkbox" id="log-resp" checked><label for="log-resp">Log Response Parsing</label></div>
-<div class="toggle-item"><input type="checkbox" id="log-err" checked><label for="log-err">Log Errors &amp; Requests</label></div>
-<button class="btn" onclick="saveSettings()">Save Settings</button>
-</div>
-</div>
-</div>
+
+<!-- ========== JAVASCRIPT ========== -->
 <script>
-var gaugeIdx=[0,17,2,1,25,3,8,9,13,21];
-var gaugeNames=["RPM","SPEED","BOOST","COOLANT","OIL TEMP","INTAKE AIR","MISFIRES","FUEL PRESS","MAF","TORQUE"];
-var gaugeUnits=["RPM","km/h","PSI","C","C","C","","bar","kg/h","Nm"];
-var gaugeVis=[true,true,true,true,true,true,true,true,true,true];
-function showTab(n,b){document.querySelectorAll(".tab-btn").forEach(function(x){x.classList.remove("active")});b.classList.add("active");document.getElementById("gauges-tab").style.display=n==="gauges"?"block":"none";document.getElementById("dtc-tab").style.display=n==="dtc"?"block":"none";document.getElementById("debug-tab").style.display=n==="debug"?"block":"none";document.getElementById("settings-tab").style.display=n==="settings"?"block":"none"}
-function buildGaugeCards(){var h="";for(var i=0;i<gaugeNames.length;i++){h+='<div class="gauge-card'+(gaugeVis[i]?"":" hidden-gauge")+'" id="gauge-'+i+'"><div class="gauge-header"><span class="gauge-name">'+gaugeNames[i]+'</span><span class="gauge-status err" id="status-'+i+'">--</span></div><div class="gauge-value" id="val-'+i+'">---<span class="gauge-unit">'+gaugeUnits[i]+'</span></div><div class="gauge-bar"><div class="gauge-fill" id="fill-'+i+'"></div></div></div>'}document.getElementById("gauges").innerHTML=h}
-function buildGaugeToggles(){var h="";for(var i=0;i<gaugeNames.length;i++){h+='<div class="toggle-item"><input type="checkbox" id="vis-'+i+'" '+(gaugeVis[i]?"checked":"")+'><label for="vis-'+i+'">Show '+gaugeNames[i]+'</label></div>'}document.getElementById("gauge-toggles").innerHTML=h}
-function saveSettings(){var u="/settings?";for(var i=0;i<gaugeNames.length;i++){gaugeVis[i]=document.getElementById("vis-"+i).checked;u+="g"+i+"="+(gaugeVis[i]?"1":"0")+"&"}u+="lograw="+(document.getElementById("log-raw").checked?"1":"0")+"&logresp="+(document.getElementById("log-resp").checked?"1":"0")+"&logerr="+(document.getElementById("log-err").checked?"1":"0");fetch(u).then(function(){buildGaugeCards()})}
-function saveDebugLog(){fetch("/data").then(function(r){return r.json()}).then(function(d){var b=new Blob([d.debug||""],{type:"text/plain"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="p2_debug_"+Date.now()+".txt";a.click()})}
-function saveCanLog(){fetch("/data").then(function(r){return r.json()}).then(function(d){var t="CAN Log Export\n================\n\n";if(d.log&&d.log.length>0){for(var i=0;i<d.log.length;i++){var e=d.log[i];var s="";for(var j=0;j<e.dlc;j++){var h=e.data[j].toString(16);if(h.length<2)h="0"+h;s+=h+" "}var idH=e.id.toString(16).toUpperCase();while(idH.length<8)idH="0"+idH;t+=(e.extd?"EXT ":"STD ")+idH+" ["+e.dlc+"] "+s+"\n"}}else{t="No CAN traffic\n"}var b=new Blob([t],{type:"text/plain"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="p2_can_"+Date.now()+".txt";a.click()})}
-function scanDTC(){fetch("/dtc?scan=1").then(function(){alert("DTC scan complete. Data will update shortly.")})}
-function clearDTC(m){if(confirm("WARNING: Clear ALL "+m.toUpperCase()+" trouble codes?")){fetch("/dtc?clear="+m).then(function(){alert(m.toUpperCase()+" DTC clear sent.")})}}
-function updateData(){
-fetch("/data").then(function(r){return r.json()}).then(function(d){
-document.getElementById("msg-count").textContent=d.msgs||0;
-document.getElementById("debug-text").textContent=d.debug||"";
-var lh="";
-if(d.log&&d.log.length>0){for(var i=0;i<d.log.length;i++){var e=d.log[i];var s="";for(var j=0;j<e.dlc;j++){var h=e.data[j].toString(16);if(h.length<2)h="0"+h;s+=h+" "}var idH=e.id.toString(16).toUpperCase();while(idH.length<8)idH="0"+idH;lh+='<div class="log-entry"><span class="id">'+(e.extd?"EXT ":"STD ")+idH+'</span> ['+e.dlc+'] '+s+'</div>'}}else{lh="<div>No CAN traffic</div>"}
-document.getElementById("can-log").innerHTML=lh;
-var active=0,rpm=0,torque=0;
-for(var i=0;i<gaugeNames.length;i++){
-var idx=gaugeIdx[i];var p=d.params&&d.params[idx]?d.params[idx]:null;
-if(p&&p.rdy){
-active++;var val=p.value;
-if(gaugeNames[i]==="BOOST"){
-  // Value is already in hPa absolute (from formula /25.6)
-  // Convert to PSI (hPa - 1000) * 0.014504
-  val=(val-1000)*0.014504;
-  if(val<0)val=0;
+// ===== CONFIGURATION =====
+
+var gaugeIdx    = [0, 17, 2, 1, 24, 3, 8, 9, 13, 21];
+var gaugeNames  = ["RPM", "SPEED", "BOOST", "COOLANT", "OIL TEMP",
+                   "INTAKE AIR", "MISFIRES", "FUEL PRESS", "MAF", "TORQUE"];
+var gaugeBaseUnits = ["RPM", "km/h", "hPa", "C", "C", "C", "", "bar", "kg/h", "Nm"];
+var gaugeVis    = [true, true, true, true, true, true, true, true, true, true];
+var isMetric    = false;
+var dynoData    = [];
+var HIST_SIZE   = 60;
+
+// ===== UNIT CONVERSION =====
+
+function unitLabel(baseUnit) {
+    if (isMetric) {
+        if (baseUnit === "km/h") return "km/h";
+        if (baseUnit === "hPa")  return "bar";
+        if (baseUnit === "C")    return "C";
+        if (baseUnit === "bar")  return "bar";
+        if (baseUnit === "kg/h") return "kg/h";
+        if (baseUnit === "Nm")   return "Nm";
+        return baseUnit;
+    } else {
+        if (baseUnit === "km/h") return "MPH";
+        if (baseUnit === "hPa")  return "PSI";
+        if (baseUnit === "C")    return "F";
+        if (baseUnit === "bar")  return "PSI";
+        if (baseUnit === "kg/h") return "lb/min";
+        if (baseUnit === "Nm")   return "lb-ft";
+        return baseUnit;
+    }
 }
-if(gaugeNames[i]==="RPM")rpm=val;
-if(gaugeNames[i]==="TORQUE")torque=val;
-var el=document.getElementById("val-"+i);
-if(el)el.innerHTML=val.toFixed(1)+'<span class="gauge-unit">'+gaugeUnits[i]+'</span>';
-var st=document.getElementById("status-"+i);if(st){st.textContent="OK";st.className="gauge-status ok"}
-var mx=100;if(gaugeNames[i]==="RPM")mx=7000;if(gaugeNames[i]==="SPEED")mx=250;if(gaugeNames[i]==="BOOST")mx=30;if(gaugeNames[i]==="COOLANT")mx=120;if(gaugeNames[i]==="OIL TEMP")mx=150;if(gaugeNames[i]==="INTAKE AIR")mx=80;if(gaugeNames[i]==="FUEL PRESS")mx=5;if(gaugeNames[i]==="MAF")mx=300;if(gaugeNames[i]==="TORQUE")mx=400;
-var pct=Math.min((val/mx)*100,100);var fl=document.getElementById("fill-"+i);if(fl)fl.style.width=pct+"%"
-}else{
-var st2=document.getElementById("status-"+i);if(st2){st2.textContent="--";st2.className="gauge-status err"}
-}}
-if(rpm>0&&torque>0)document.getElementById("hp-calc").textContent=Math.round((torque*rpm)/7121);
-document.getElementById("active-count").textContent=active;
-if(d.dtc){
-if(d.dtc.ecmCount>=0)document.getElementById("ecm-dtc-count").textContent=d.dtc.ecmCount;
-if(d.dtc.tcmCount>=0)document.getElementById("tcm-dtc-count").textContent=d.dtc.tcmCount;
-document.getElementById("ecm-dtc-status").textContent=d.dtc.ecmCount>0?"Faults Present":"No Faults";
-document.getElementById("tcm-dtc-status").textContent=d.dtc.tcmCount>0?"Faults Present":"No Faults";
+
+function convertVal(val, baseUnit) {
+    if (isMetric) {
+        if (baseUnit === "hPa") return (val - 1000) / 1000;
+        return val;
+    } else {
+        if (baseUnit === "km/h") return val * 0.621371;
+        if (baseUnit === "hPa")  return (val - 1000) * 0.014504;
+        if (baseUnit === "C")    return val * 1.8 + 32;
+        if (baseUnit === "bar")  return val * 14.504;
+        if (baseUnit === "kg/h") return val * 0.022046;
+        if (baseUnit === "Nm")   return val * 0.737563;
+        return val;
+    }
 }
-}).catch(function(){})}
-buildGaugeCards();buildGaugeToggles();setInterval(updateData,1500);updateData();
+
+function toggleUnits() {
+    isMetric = !isMetric;
+    var btn = document.getElementById("unit-toggle");
+    btn.textContent = isMetric ? "Switch to Imperial" : "Switch to Metric";
+    document.getElementById("legend-boost").textContent  = isMetric ? "Boost (bar)"   : "Boost (PSI)";
+    document.getElementById("legend-speed").textContent  = isMetric ? "Speed (km/h)"  : "Speed (MPH)";
+    document.getElementById("peak-boost-label").textContent = isMetric ? "Peak Boost (bar)"  : "Peak Boost (PSI)";
+    document.getElementById("peak-speed-label").textContent = isMetric ? "Peak Speed (km/h)" : "Peak Speed (MPH)";
+    buildGaugeCards();
+    updateData();
+}
+
+// ===== TAB SWITCHING =====
+
+function showTab(n, b) {
+    document.querySelectorAll(".tab-btn").forEach(function(x) {
+        x.classList.remove("active");
+    });
+    b.classList.add("active");
+    document.getElementById("gauges-tab").style.display   = n === "gauges"   ? "block" : "none";
+    document.getElementById("dyno-tab").style.display     = n === "dyno"     ? "block" : "none";
+    document.getElementById("dtc-tab").style.display      = n === "dtc"      ? "block" : "none";
+    document.getElementById("debug-tab").style.display    = n === "debug"    ? "block" : "none";
+    document.getElementById("settings-tab").style.display = n === "settings" ? "block" : "none";
+}
+
+// ===== GAUGE CARD BUILDERS =====
+
+function buildGaugeCards() {
+    var h = "";
+    for (var i = 0; i < gaugeNames.length; i++) {
+        var u = unitLabel(gaugeBaseUnits[i]);
+        h += '<div class="gauge-card' + (gaugeVis[i] ? "" : " hidden-gauge") + '" id="gauge-' + i + '">'
+           +   '<div class="gauge-header">'
+           +     '<span class="gauge-name">' + gaugeNames[i] + '</span>'
+           +     '<span class="gauge-status err" id="status-' + i + '">--</span>'
+           +   '</div>'
+           +   '<div class="gauge-value" id="val-' + i + '">---'
+           +     '<span class="gauge-unit">' + u + '</span>'
+           +   '</div>'
+           +   '<div class="gauge-bar">'
+           +     '<div class="gauge-fill" id="fill-' + i + '"></div>'
+           +   '</div>'
+           + '</div>';
+    }
+    document.getElementById("gauges").innerHTML = h;
+}
+
+function buildGaugeToggles() {
+    var h = "";
+    for (var i = 0; i < gaugeNames.length; i++) {
+        h += '<div class="toggle-item">'
+           +   '<input type="checkbox" id="vis-' + i + '" ' + (gaugeVis[i] ? "checked" : "") + '>'
+           +   '<label for="vis-' + i + '">Show ' + gaugeNames[i] + '</label>'
+           + '</div>';
+    }
+    document.getElementById("gauge-toggles").innerHTML = h;
+}
+
+// ===== SETTINGS SAVE =====
+
+function saveSettings() {
+    var u = "/settings?";
+    for (var i = 0; i < gaugeNames.length; i++) {
+        gaugeVis[i] = document.getElementById("vis-" + i).checked;
+        u += "g" + i + "=" + (gaugeVis[i] ? "1" : "0") + "&";
+    }
+    u += "lograw="  + (document.getElementById("log-raw").checked  ? "1" : "0") + "&";
+    u += "logresp=" + (document.getElementById("log-resp").checked ? "1" : "0") + "&";
+    u += "logerr="  + (document.getElementById("log-err").checked  ? "1" : "0");
+    fetch(u).then(function() { buildGaugeCards(); });
+}
+
+// ===== LOG EXPORTS =====
+
+function saveDebugLog() {
+    fetch("/data").then(function(r) { return r.json(); }).then(function(d) {
+        var b = new Blob([d.debug || ""], { type: "text/plain" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(b);
+        a.download = "p2_debug_" + Date.now() + ".txt";
+        a.click();
+    });
+}
+
+function saveCanLog() {
+    fetch("/data").then(function(r) { return r.json(); }).then(function(d) {
+        var t = "CAN Log Export\n================\n\n";
+        if (d.log && d.log.length > 0) {
+            for (var i = 0; i < d.log.length; i++) {
+                var e = d.log[i];
+                var s = "";
+                for (var j = 0; j < e.dlc; j++) {
+                    var h = e.data[j].toString(16);
+                    if (h.length < 2) h = "0" + h;
+                    s += h + " ";
+                }
+                var idH = e.id.toString(16).toUpperCase();
+                while (idH.length < 8) idH = "0" + idH;
+                t += (e.extd ? "EXT " : "STD ") + idH + " [" + e.dlc + "] " + s + "\n";
+            }
+        } else {
+            t = "No CAN traffic\n";
+        }
+        var b = new Blob([t], { type: "text/plain" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(b);
+        a.download = "p2_can_" + Date.now() + ".txt";
+        a.click();
+    });
+}
+
+// ===== DTC FUNCTIONS =====
+
+function scanDTC() {
+    fetch("/dtc?scan=1").then(function() {
+        alert("DTC scan complete. Data will update shortly.");
+    });
+}
+
+function clearDTC(m) {
+    if (confirm("WARNING: Clear ALL " + m.toUpperCase() + " trouble codes?")) {
+        fetch("/dtc?clear=" + m).then(function() {
+            alert(m.toUpperCase() + " DTC clear sent.");
+        });
+    }
+}
+
+// ===== DYNO GRAPH DRAWING =====
+
+function drawDyno() {
+    var c = document.getElementById("dynoCanvas");
+    if (!c) return;
+
+    var ctx = c.getContext("2d");
+    var w = c.width;
+    var h = c.height;
+
+    // Clear canvas
+    ctx.clearRect(0, 0, w, h);
+
+    // Draw grid
+    ctx.strokeStyle = "#1a1a2e";
+    ctx.lineWidth = 1;
+    ctx.font = "10px monospace";
+    ctx.fillStyle = "#333";
+
+    // Vertical grid lines with time labels
+    for (var i = 0; i <= 10; i++) {
+        var x = (w / 10) * i;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+        ctx.fillText((-60 + i * 6) + "s", x + 2, h - 4);
+    }
+
+    // Horizontal grid lines
+    for (var i = 0; i <= 8; i++) {
+        var y = (h / 8) * i;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+    }
+
+    if (dynoData.length < 2) return;
+
+    var n = dynoData.length;
+
+    // Set max scales based on unit mode
+    var maxB = isMetric ? 3   : 30;
+    var maxT = 500;
+    var maxH = 500;
+    var maxS = isMetric ? 250 : 155;
+
+    // Calculate peak values
+    var pb = 0, pt = 0, ph = 0, ps = 0;
+
+    for (var i = 0; i < n; i++) {
+        var bv = isMetric
+            ? (dynoData[i].b - 1000) / 1000
+            : (dynoData[i].b - 1000) * 0.014504;
+        if (bv < 0) bv = 0;
+
+        var sv = isMetric ? dynoData[i].s : dynoData[i].s * 0.621371;
+
+        if (bv > pb) pb = bv;
+        if (dynoData[i].t > pt) pt = dynoData[i].t;
+        if (dynoData[i].h > ph) ph = dynoData[i].h;
+        if (sv > ps) ps = sv;
+    }
+
+    // Update peak display
+    document.getElementById("peak-boost").textContent  = pb.toFixed(isMetric ? 2 : 1);
+    document.getElementById("peak-torque").textContent = pt.toFixed(0);
+    document.getElementById("peak-hp").textContent     = ph.toFixed(0);
+    document.getElementById("peak-speed").textContent  = ps.toFixed(0);
+
+    // Helper: plot a line with conversion
+    function plotConv(field, max, color, convFn) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+
+        for (var i = 0; i < n; i++) {
+            var x = (i / (HIST_SIZE - 1)) * w;
+            var rawV = convFn(dynoData[i][field]);
+            var y = h - (rawV / max) * h;
+            if (y < 0) y = 0;
+            if (y > h) y = h;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Draw dot at latest point
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        var lastX = (n - 1) / (HIST_SIZE - 1) * w;
+        var lastV = convFn(dynoData[n - 1][field]);
+        var lastY = h - (lastV / max) * h;
+        if (lastY < 0) lastY = 0;
+        if (lastY > h) lastY = h;
+        ctx.arc(lastX, lastY, 3, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    // Plot all four lines
+    plotConv("b", maxB, "#6d4aff", function(v) {
+        var r = isMetric ? (v - 1000) / 1000 : (v - 1000) * 0.014504;
+        return r < 0 ? 0 : r;
+    });
+    plotConv("t", maxT, "#4ade80", function(v) { return v; });
+    plotConv("h", maxH, "#f59e0b", function(v) { return v; });
+    plotConv("s", maxS, "#3b82f6", function(v) {
+        return isMetric ? v : v * 0.621371;
+    });
+}
+
+// ===== MAIN DATA UPDATE LOOP =====
+
+function updateData() {
+    fetch("/data").then(function(r) { return r.json(); }).then(function(d) {
+
+        // Stats row
+        document.getElementById("msg-count").textContent = d.msgs || 0;
+        document.getElementById("debug-text").textContent = d.debug || "";
+
+        // CAN log
+        var lh = "";
+        if (d.log && d.log.length > 0) {
+            for (var i = 0; i < d.log.length; i++) {
+                var e = d.log[i];
+                var s = "";
+                for (var j = 0; j < e.dlc; j++) {
+                    var h = e.data[j].toString(16);
+                    if (h.length < 2) h = "0" + h;
+                    s += h + " ";
+                }
+                var idH = e.id.toString(16).toUpperCase();
+                while (idH.length < 8) idH = "0" + idH;
+                lh += '<div class="log-entry">'
+                    +   '<span class="id">' + (e.extd ? "EXT " : "STD ") + idH + '</span>'
+                    +   ' [' + e.dlc + '] ' + s
+                    + '</div>';
+            }
+        } else {
+            lh = "<div>No CAN traffic</div>";
+        }
+        document.getElementById("can-log").innerHTML = lh;
+
+        // Gauges
+        var active = 0;
+        var rpm = 0;
+        var torque = 0;
+
+        for (var i = 0; i < gaugeNames.length; i++) {
+            var idx = gaugeIdx[i];
+            var p = d.params && d.params[idx] ? d.params[idx] : null;
+
+            if (p && p.rdy) {
+                active++;
+                var val = convertVal(p.value, gaugeBaseUnits[i]);
+
+                // Clamp negative boost
+                if (val < 0 && gaugeNames[i] === "BOOST") val = 0;
+
+                // Track RPM and torque for HP calc
+                if (gaugeNames[i] === "RPM") rpm = p.value;
+                if (gaugeNames[i] === "TORQUE") {
+                    torque = convertVal(p.value, "Nm");
+                    if (torque < 0 || torque > 500) torque = 0;
+                }
+
+                // Update gauge display
+                var u = unitLabel(gaugeBaseUnits[i]);
+                var el = document.getElementById("val-" + i);
+                if (el) {
+                    el.innerHTML = val.toFixed(1)
+                        + '<span class="gauge-unit">' + u + '</span>';
+                }
+
+                var st = document.getElementById("status-" + i);
+                if (st) {
+                    st.textContent = "OK";
+                    st.className = "gauge-status ok";
+                }
+
+                // Gauge bar fill percentage
+                var mx = 100;
+                if (gaugeNames[i] === "RPM")       mx = 7000;
+                if (gaugeNames[i] === "SPEED")      mx = isMetric ? 250 : 155;
+                if (gaugeNames[i] === "BOOST")      mx = isMetric ? 3   : 30;
+                if (gaugeNames[i] === "COOLANT")    mx = isMetric ? 120 : 250;
+                if (gaugeNames[i] === "OIL TEMP")   mx = isMetric ? 150 : 300;
+                if (gaugeNames[i] === "INTAKE AIR") mx = isMetric ? 80  : 175;
+                if (gaugeNames[i] === "FUEL PRESS") mx = isMetric ? 5   : 75;
+                if (gaugeNames[i] === "MAF")        mx = 300;
+                if (gaugeNames[i] === "TORQUE")     mx = isMetric ? 500 : 370;
+
+                var pct = Math.min((val / mx) * 100, 100);
+                var fl = document.getElementById("fill-" + i);
+                if (fl) fl.style.width = pct + "%";
+
+            } else {
+                var st2 = document.getElementById("status-" + i);
+                if (st2) {
+                    st2.textContent = "--";
+                    st2.className = "gauge-status err";
+                }
+            }
+        }
+
+        // Horsepower calculation
+        if (rpm > 0 && torque > 0) {
+            var hpDisplay = isMetric
+                ? (torque * rpm) / 7121
+                : (torque * rpm) / 5252;
+            document.getElementById("hp-calc").textContent = Math.round(hpDisplay);
+        }
+
+        document.getElementById("active-count").textContent = active;
+
+        // DTC display
+        if (d.dtc) {
+            if (d.dtc.ecmCount >= 0) {
+                document.getElementById("ecm-dtc-count").textContent = d.dtc.ecmCount;
+            }
+            if (d.dtc.tcmCount >= 0) {
+                document.getElementById("tcm-dtc-count").textContent = d.dtc.tcmCount;
+            }
+            document.getElementById("ecm-dtc-status").textContent =
+                d.dtc.ecmCount > 0 ? "Faults Present" : "No Faults";
+            document.getElementById("tcm-dtc-status").textContent =
+                d.dtc.tcmCount > 0 ? "Faults Present" : "No Faults";
+        }
+
+        // Dyno graph update
+        if (d.dyno) {
+            dynoData = d.dyno;
+            drawDyno();
+        }
+
+    }).catch(function() {});
+}
+
+// ===== INITIALIZE =====
+
+buildGaugeCards();
+buildGaugeToggles();
+setInterval(updateData, 1500);
+updateData();
 </script>
 </body>
 </html>
